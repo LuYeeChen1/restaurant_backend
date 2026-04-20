@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: backend
+  datasource:
+    # 记得将 your_password 替换为你本地 PG 数据库的真实密码
+    url: jdbc:postgresql://localhost:5432/restaurant_db
+    username: postgres
+    password: ${RESTAURANT_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  springdoc:
+      swagger-ui:
+        # 自定义访问路径，以后访问 http://localhost:8080/swagger-ui.html 即可
+        path: /swagger-ui.html
+      api-docs:
+        # OpenAPI 规范文件的导出路径
+        path: /v3/api-docs
